@@ -19,7 +19,7 @@ const App = () => {
     try {
       const arrayBuffer = await file.arrayBuffer();
 
-      // Word dosyasını metne dönüştürmek için Mammoth kullanıyoruz
+      // Word dosyasını metne dönüştürme
       const { value } = await mammoth.extractRawText({ arrayBuffer });
 
       const cleanedContent = value.replace(/[^\x20-\x7E]/g, ""); // Temiz metin oluştur
@@ -34,7 +34,7 @@ const App = () => {
     }
   };
 
-  // OpenAI API'sine içerik göndererek quiz soruları oluşturma (fetch kullanımı)
+  
  const generateQuizQuestions = async (content) => {
   try {
     console.log("Gönderilen Metin:", content);
